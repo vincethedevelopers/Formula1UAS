@@ -1,0 +1,121 @@
+{
+  "__inputs": [],
+  "__requires": [],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Requests per second (RPS)",
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total[1m]))",
+          "legendFormat": "all routes",
+          "refId": "A"
+        }
+      ],
+      "datasource": null,
+      "id": 1
+    },
+    {
+      "type": "graph",
+      "title": "p95 response time (seconds)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "p95 (all routes)",
+          "refId": "A"
+        }
+      ],
+      "datasource": null,
+      "id": 2
+    },
+    {
+      "type": "graph",
+      "title": "HTTP error rate (4xx/5xx) - Absolute Count",
+      "targets": [
+        {
+          "expr": "sum(rate(http_request_errors_total[5m]))",
+          "legendFormat": "errors/sec",
+          "refId": "A"
+        }
+      ],
+      "datasource": null,
+      "id": 3,
+      "yaxes": [
+        {
+          "format": "reqps",
+          "label": "Errors per second"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "HTTP error rate (4xx/5xx) - Percentage",
+      "targets": [
+        {
+          "expr": "sum(rate(http_request_errors_total[5m])) / sum(rate(http_requests_total[5m])) * 100",
+          "legendFormat": "error %",
+          "refId": "A"
+        }
+      ],
+      "datasource": null,
+      "id": 5,
+      "yaxes": [
+        {
+          "format": "percent",
+          "label": "Error percentage"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Process CPU time (user + system)",
+      "targets": [
+        {
+          "expr": "rate(process_cpu_user_seconds_total[1m]) + rate(process_cpu_system_seconds_total[1m])",
+          "legendFormat": "CPU seconds/s",
+          "refId": "A"
+        }
+      ],
+      "datasource": null,
+      "id": 4
+    }
+  ],
+  "schemaVersion": 27,
+  "style": "dark",
+  "tags": [
+    "f1marketplace",
+    "uas",
+    "node",
+    "prometheus"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "F1 Marketplace UAS Backend - Basic Observability",
+  "version": 1
+}
+
